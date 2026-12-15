@@ -1,0 +1,28 @@
+@media screen and (min-width: 500px) {
+
+    header,
+    main,
+    footer {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* 
+    .logo {
+        width: 75px;
+    } */
+
+    /* #hamburger {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: wrap;
+        justify-content: space-around;
+    } */
+
+    /* [data-category] {
+        height: 150px;
+    } */
+}

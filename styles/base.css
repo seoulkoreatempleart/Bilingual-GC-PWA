@@ -1,0 +1,162 @@
+:root {
+    --brown: 93, 65, 24;
+    --church-black: 18, 18, 18;
+    --black: 30, 30, 30;
+    --church-grey: 105, 105, 105;
+    --church-light-grey: 168, 168, 168;
+    --church-blue: 73, 204, 230;
+    --pastel-blue: 232, 243, 254;
+    --church-ivory: 224, 224, 224;
+    --warm-ivory: 241, 236, 227;
+    --church-white: 255, 255, 255;
+    --plain-font: "Noto Sans KR", sans-serif;
+    --serif-font: "Noto Serif KR", serif;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(var(--church-black), .65);
+}
+
+header,
+main,
+footer,
+#hamburger {
+    margin: 0 auto;
+    background-color: rgb(var(--church-black), .8);
+}
+
+header {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /* to prevent stretching of logo default */
+
+
+}
+
+main {
+    text-align: center;
+    border-radius: 5px;
+
+}
+
+.logo {
+    width: 65px;
+    height: auto;
+}
+
+h1 {
+    color: rgb(var(--church-light-grey));
+    font-size: 1rem;
+    font-family: var(--plain-font);
+}
+
+
+/* #hamburger.open::before {
+    content: "x";
+} */
+/* added conditional nowOpen in js */
+
+#hamburger {
+    border: none;
+    padding: 0 3px;
+    color: rgb(var(--church-ivory));
+}
+
+#hamburger:hover {
+    background-color: rgb(var(--church-grey));
+    padding: 5px;
+    border-radius: 50px;
+}
+
+nav {
+    display: none;
+}
+
+nav.open {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(var(--church-black));
+    padding: 5px;
+    margin-bottom: 3px;
+    justify-content: center;
+}
+
+nav a {
+    padding: 5px;
+    margin: 5px;
+    text-decoration: none;
+    color: rgb(var(--church-ivory));
+}
+
+
+nav,
+footer {
+    font-family: var(--plain-font);
+}
+
+
+
+h2 {
+    font-size: 1.25rem;
+    font-family: var(--serif-font);
+    margin: 3px 15px 5px;
+}
+
+h1,
+h2 {
+    padding: 5px;
+    color: rgb(var(--church-ivory));
+}
+
+.first-presidency {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(355px, 1fr));
+    justify-items: center;
+    grid-gap: 5px;
+
+}
+
+[data-category] {
+    display: flex;
+    flex-direction: column;
+    width: 275px;
+    height: 75px;
+    /* text-align: center; */
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 10px;
+    background-color: rgb(var(--church-black));
+    color: rgb(var(--church-ivory));
+}
+
+.word-top {
+    font-size: 20px;
+    padding: 0 20px;
+}
+
+.word-bottom {
+    font-family: var(--serif-font);
+    font-size: 15px;
+    padding: 0 22px;
+}
+
+footer {
+    padding: 5px;
+    margin: 3px auto;
+    text-align: center;
+}
+
+#currentYear {
+    color: rgb(var(--church-ivory));
+    font-size: 10px;
+}
