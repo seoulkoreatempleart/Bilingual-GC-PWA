@@ -1,6 +1,6 @@
 const year = document.querySelector("#currentYear");
 const thisYear = new Date();
-year.innerHTML = `©${thisYear.getFullYear()} S. Irene Yoon`
+year.innerHTML = `©${thisYear.getFullYear()} SI Yoon Designs`
 
 const hamburgerBtn = document.querySelector("#hamburger");
 const navigation = document.querySelector("nav");

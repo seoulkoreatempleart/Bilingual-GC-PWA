@@ -70,8 +70,12 @@ h1 {
     color: rgb(var(--church-ivory));
 }
 
-#hamburger:hover {
+#hamburger:hover,
+[data-category]:hover {
     background-color: rgb(var(--church-grey));
+}
+
+#hamburger:hover {
     padding: 5px;
     border-radius: 50px;
 }
@@ -137,6 +141,14 @@ h2 {
     border-radius: 10px;
     background-color: rgb(var(--church-black));
     color: rgb(var(--church-ivory));
+    box-shadow: none;
+    appearance: none;
+    border: none;
+    transition: transform .3s ease;
+}
+
+[data-category]:hover {
+    transform: translateY(-6px);
 }
 
 .word-top {
