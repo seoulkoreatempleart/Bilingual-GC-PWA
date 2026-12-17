@@ -23,26 +23,28 @@ body {
     /* option 1:  */
     /* background-color: rgb(var(--church-black), .85); */
     /* option 2: mix with white instead of using transparency */
-    background-color: color-mix(in srgb, rgb(var(--church-black)), white 15%);
+    background-color: color-mix(in srgb, rgb(var(--church-black)), white 20%);
 }
 
 header,
 main,
-footer,
-#hamburger {
+footer {
     margin: 0 auto;
     background-color: rgb(var(--church-black), .8);
 }
 
 header {
     position: relative;
-    display: flex;
-    flex-direction: row;
+}
+
+.header-row {
+    display: grid;
+    grid-template-columns: 1fr 5fr 1fr;
+    /* grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); */
     align-items: center;
     /* to prevent stretching of logo default */
-
-
 }
+
 
 main {
     text-align: center;
@@ -53,12 +55,16 @@ main {
 .logo {
     width: 65px;
     height: auto;
+    justify-self: flex-start;
 }
 
 h1 {
     color: rgb(var(--church-light-grey));
     font-size: 1rem;
     font-family: var(--plain-font);
+    display: inline;
+    text-align: center;
+    min-width: 200px;
 }
 
 
@@ -68,9 +74,12 @@ h1 {
 /* added conditional nowOpen in js */
 
 #hamburger {
+    background: transparent;
     border: none;
-    padding: 0 3px;
+    padding: 0 5px;
+    margin: 5px;
     color: rgb(var(--church-ivory));
+    justify-self: flex-end;
 }
 
 #hamburger:hover,
@@ -89,11 +98,15 @@ nav {
 
 nav.open {
     position: absolute;
-    top: 40px;
+    top: 100%;
+    /* top: 100% puts the top of <nav> right at the bottom edge of <header>—so the dropdown starts immediately
+    below the header bar instead of overlapping it */
     right: 10px;
+    /* Without right: 0; or right: 10px;, an position: absolute element defaults
+     to the left edge of its positioned parent (<header>) */
     display: flex;
     flex-direction: column;
-    background-color: rgb(var(--church-black));
+    background-color: color-mix(in srgb, rgb(var(--church-black)), white 15%);
     padding: 5px;
     margin-bottom: 3px;
     justify-content: center;
@@ -190,9 +203,19 @@ h2 {
 
 .word-bottom {
     font-family: var(--serif-font);
-    font-size: 12px;
+    font-size: 13px;
     padding: 3px 22px;
     text-align: left;
+}
+
+.import-button {
+    background-color: rgb(var(--church-ivory));
+    border: none;
+    border-radius: 5px;
+}
+
+.import-button:hover {
+    background-color: rgb(var(--church-light-grey));
 }
 
 footer {

@@ -49,3 +49,30 @@ largeBtn.addEventListener("click", () => {
 
 updateFontSize();
 
+const oaksTalk = {
+    title: {
+        en: "",
+        ko: "",
+    },
+    highlight: [
+        {
+            en: "",
+            ko: "",
+        }],
+    sections: [
+        {
+            number: null,
+            pairs: [
+                {
+                    en: "",
+                    ko: "",
+                }
+            ]
+        }
+    ]
+
+
+}
+
+
+
