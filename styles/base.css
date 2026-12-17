@@ -89,7 +89,7 @@ nav {
 
 nav.open {
     position: absolute;
-    top: 10px;
+    top: 40px;
     right: 10px;
     display: flex;
     flex-direction: column;
@@ -111,7 +111,35 @@ footer {
     font-family: var(--plain-font);
 }
 
+label[for="text-size-slider"],
+.size-small,
+.size-large {
+    color: rgb(var(--church-ivory));
+}
 
+.slider {
+    padding: 5px;
+    margin: 5px;
+}
+
+label[for="text-size-slider"] {
+    font-size: 15px;
+}
+
+input[type="range"] {
+    flex: 1;
+    accent-color: rgb(var(--church-blue));
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.size-small {
+    font-size: 14px;
+}
+
+.size-large {
+    font-size: 25px;
+}
 
 h2 {
     font-size: 1rem;
@@ -129,7 +157,7 @@ h2 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(355px, 1fr));
     justify-items: center;
-    grid-gap: 5px;
+    grid-gap: 10px;
 
 }
 

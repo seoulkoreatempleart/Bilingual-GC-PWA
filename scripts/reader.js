@@ -25,3 +25,27 @@ hamburgerBtn.addEventListener("click", () => {
     // - If nowOpen is true, display X.
     // If nowOpen is false, display ☰.
 });
+
+// for the text-size slider
+const slider = document.getElementById("text-size-slider");
+const smallBtn = document.getElementById(".size-small");
+const largeBtn = document.getElementById(".size-large");
+
+function updateFontSize() {
+    const size = `${slider.value}px`;
+}
+
+slider.addEventListener("input", updateFontSize);
+
+smallBtn.addEventListener("click", () => {
+    slider.stepDown(2);
+    updateFontSize();
+});
+
+largeBtn.addEventListener("click", () => {
+    slider.stepUp(2);
+    updateFontSize();
+});
+
+updateFontSize();
+
