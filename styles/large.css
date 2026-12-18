@@ -4,6 +4,12 @@
     main,
     footer {
         max-width: 600px;
+
+    }
+
+    header,
+    main {
+
         margin: 0 auto;
     }
 }

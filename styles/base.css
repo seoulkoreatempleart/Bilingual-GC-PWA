@@ -27,8 +27,7 @@ body {
 }
 
 header,
-main,
-footer {
+main {
     margin: 0 auto;
     background-color: rgb(var(--church-black), .8);
 }
@@ -45,7 +44,6 @@ header {
     /* to prevent stretching of logo default */
 }
 
-
 main {
     text-align: center;
     border-radius: 5px;
@@ -60,7 +58,7 @@ main {
 
 h1 {
     color: rgb(var(--church-light-grey));
-    font-size: 1rem;
+    font-size: 1.5rem;
     font-family: var(--plain-font);
     display: inline;
     text-align: center;
@@ -83,7 +81,7 @@ h1 {
 }
 
 #hamburger:hover,
-[data-category]:hover {
+[data-speaker]:hover {
     background-color: rgb(var(--church-grey));
 }
 
@@ -157,7 +155,8 @@ input[type="range"] {
 h2 {
     font-size: 1rem;
     font-family: var(--serif-font);
-    margin: 3px 15px 5px;
+    margin: 3px 15px 0;
+    padding: 10px 0 0;
 }
 
 h1,
@@ -166,15 +165,24 @@ h2 {
     color: rgb(var(--church-ivory));
 }
 
-.first-presidency {
+.first-presidency,
+.quorum-apostles {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(355px, 1fr));
     justify-items: center;
     grid-gap: 10px;
-
+    font-size: .8rem;
 }
 
-[data-category] {
+h3 {
+    text-align: left;
+    width: 325px;
+    font-family: var(--plain-font);
+    color: rgb(var(--church-blue));
+    padding: 10px 2px 0;
+}
+
+[data-speaker] {
     display: flex;
     flex-direction: column;
     width: 325px;
@@ -189,9 +197,10 @@ h2 {
     appearance: none;
     border: none;
     transition: transform .3s ease;
+    /* outline: 2px solid lime; */
 }
 
-[data-category]:hover {
+[data-speaker]:hover {
     transform: translateY(-6px);
 }
 
@@ -203,8 +212,8 @@ h2 {
 
 .word-bottom {
     font-family: var(--serif-font);
-    font-size: 13px;
-    padding: 3px 22px;
+    font-size: 17px;
+    padding: 2px 22px 4px;
     text-align: left;
 }
 
@@ -220,8 +229,9 @@ h2 {
 
 footer {
     padding: 5px;
-    margin: 3px auto;
+    margin: 7px auto;
     text-align: center;
+    /* outline: 2px solid lime; */
 }
 
 #currentYear {
