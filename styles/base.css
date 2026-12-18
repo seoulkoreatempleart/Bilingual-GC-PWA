@@ -27,7 +27,8 @@ body {
 }
 
 header,
-main {
+main,
+footer {
     margin: 0 auto;
     background-color: rgb(var(--church-black), .8);
 }
@@ -47,7 +48,6 @@ header {
 main {
     text-align: center;
     border-radius: 5px;
-
 }
 
 .logo {
@@ -63,6 +63,7 @@ h1 {
     display: inline;
     text-align: center;
     min-width: 200px;
+    padding: 5px;
 }
 
 
@@ -157,11 +158,11 @@ h2 {
     font-family: var(--serif-font);
     margin: 3px 15px 0;
     padding: 10px 0 0;
+    /* outline: 2px solid lime; */
 }
 
 h1,
 h2 {
-    padding: 5px;
     color: rgb(var(--church-ivory));
 }
 
@@ -172,6 +173,9 @@ h2 {
     justify-items: center;
     grid-gap: 10px;
     font-size: .8rem;
+    margin-bottom: 2px;
+    padding: 0 0 7px;
+    /* outline: 2px solid lime; */
 }
 
 h3 {
@@ -229,7 +233,7 @@ h3 {
 
 footer {
     padding: 5px;
-    margin: 7px auto;
+    /* margin: 1px auto; */
     text-align: center;
     /* outline: 2px solid lime; */
 }
