@@ -5,7 +5,31 @@
     footer {
         max-width: 600px;
         margin: 0 auto;
-
     }
+
+    .logo {
+        width: 50px;
+        height: auto;
+        
+    }
+
+    #hamburger:hover,
+    [data-speaker]:hover {
+        background-color: rgb(var(--church-grey));
+    }
+
+    #hamburger:hover {
+        padding: 5px;
+        border-radius: 50px;
+    }
+
+    [data-speaker]:hover {
+        transform: translateY(-6px);
+    }
+
+    .import-button:hover {
+        background-color: rgb(var(--church-light-grey));
+    }
+
 
 }

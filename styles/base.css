@@ -51,14 +51,16 @@ main {
 }
 
 .logo {
-    width: 65px;
+    width: 30px;
     height: auto;
     justify-self: flex-start;
+    padding: 5px;
+    border-radius: 20%;
 }
 
 h1 {
     color: rgb(var(--church-light-grey));
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-family: var(--plain-font);
     display: inline;
     text-align: center;
@@ -81,12 +83,12 @@ h1 {
     justify-self: flex-end;
 }
 
-#hamburger:hover,
-[data-speaker]:hover {
+#hamburger:active,
+[data-speaker]:active {
     background-color: rgb(var(--church-grey));
 }
 
-#hamburger:hover {
+#hamburger:active {
     padding: 5px;
     border-radius: 50px;
 }
@@ -204,7 +206,7 @@ h3 {
     /* outline: 2px solid lime; */
 }
 
-[data-speaker]:hover {
+[data-speaker]:active {
     transform: translateY(-6px);
 }
 
@@ -227,7 +229,7 @@ h3 {
     border-radius: 5px;
 }
 
-.import-button:hover {
+.import-button:active {
     background-color: rgb(var(--church-light-grey));
 }
 
