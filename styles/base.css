@@ -211,14 +211,14 @@ h3 {
 }
 
 .word-top {
-    font-size: 15px;
+    font-size: .95em;
     padding: 5px 20px 0px;
     text-align: left;
 }
 
 .word-bottom {
     font-family: var(--serif-font);
-    font-size: 17px;
+    font-size: 1.05em;
     padding: 2px 22px 4px;
     text-align: left;
 }

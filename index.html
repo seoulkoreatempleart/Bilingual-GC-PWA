@@ -27,7 +27,6 @@
             <button aria-label="menu button" id="hamburger">☰</button>
         </div>
         <nav>
-            <!-- <a href="index.html">Home</a> -->
             <div class="slider">
                 <label for="text-size-slider">글자 크기</label>
                 <div class="slider-row">
@@ -37,7 +36,7 @@
                 </div>
             </div>
             <button class="import-button" type="button">말씀 가져오기</button>
-            <input type="file" id="talk-file-picker" accept=".txt" hidden>
+            <input type="file" id="talk-file-picker" accept=".txt" multiple hidden>
         </nav>
     </header>
     <main>
@@ -46,7 +45,7 @@
 
         <div class="first-presidency">
             <h3>제일회장단</h3>
-            <button data-speaker=="oaks" type="button">
+            <button data-speaker="oaks" type="button">
                 <span class="word-top">Dallin H. Oaks</span>
                 <span class="word-bottom">댈린 에이치 옥스</span>
             </button>
@@ -91,7 +90,7 @@
         <div class="talk">
             <div class="reader-text">
             </div>
-
+        </div>
 
     </main>
     <footer>
