@@ -222,7 +222,7 @@ async function loadSpeakerTalk(speakerKey) { //async before function tells JavaS
 
     const savedTalks = getSavedTalks();  //2. Check localStorage before fetch
     if (savedTalks[speakerKey]) {
-        const pairs = parseTalkText(saveTalks[speakerKey]);
+        const pairs = parseTalkText(savedTalks[speakerKey]);
         renderTalk(pairs);
         return;
     }
