@@ -237,27 +237,59 @@ tag names increase specificity (a type selector + attribute selector beats a bar
 }
 
 .talk {
-    position: relative;
-    width: 100%;
+    position: fixed;
+    /* position: fixed on .talk still anchors .close-talk (position: absolute). i don't need position: relative */
+    inset: 3.4rem 0 0 0;
+    /*  shorthand for top: 3.4rem;
+        right: 0;
+        bottom: 0;
+        left: 0; 
+        NOTE: Paired with position: fixed;, inset: 0 will stretch .talk to cover the entire browser window from edge to edge—no width: 100vw; height: 100vh; needed. */
+    overflow-y: auto;
+    /* It controls what happens vertically (-y) when a General Conference talk is taller than the screen: If the talk is short, there is no scrollbar. If the talk is long, the browser automatically adds a vertical scrollbar inside .talk so the user can read the whole talk. */
     background-color: rgb(var(--church-black));
     color: rgb(var(--church-ivory));
     border-radius: 8px;
-    overflow: hidden;
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    /* a function that moves an HTML element vertically along the Y-axis without affecting the layout of surrounding elements. */
+    pointer-events: none;
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s;
+    /* opacity: Fades the talk from 0 to 1 (starts fast, settles gently).
+    transform: Glides the talk from translateY(20px) to translateY(0).
+    visibility: Keeps it eligible to be seen during the fade window instead of snapping off at 0ms.
+    ease-out is a timing function that starts fast and slows down smoothly toward the end. */
+}
+
+/* Open state: visible, in place, clickable */
+/* Note: need .is-open Without the dot, CSS looks for an <is-open>child tag inside .talk, not the .is-open class on <section class="talk is-open"> */
+.talk.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    /* the default CSS value that lets an element respond normally to mouse,
+        touch, and stylus interactions */
 }
 
 .close-talk {
-    position: absolute;
-    background-color: transparent;
+    position: sticky;
+    top: 5px;
+    left: 6px;
+    display: block;
+    background-color: rgb(var(--church-blue), .5);
     border: none;
-    padding: 5px;
+    padding: 3px;
     border-radius: 40%;
     color: rgb(var(--church-ivory));
-    top: 6px;
-    left: 6px;
+    font-weight: 700;
     cursor: pointer;
-    width: 30px;
-    height: 30px;
+    width: 20px;
+    height: 25px;
     font-size: 1rem;
+    z-index: 45;
 }
 
 .close-talk:hover,
@@ -267,7 +299,7 @@ tag names increase specificity (a type selector + attribute selector beats a bar
 
 .reader-text {
     text-align: left;
-    padding: 25px 10px 5px;
+    padding: 5px 10px;
     overflow-wrap: anywhere;
 }
 

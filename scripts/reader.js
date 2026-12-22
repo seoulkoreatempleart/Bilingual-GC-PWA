@@ -26,6 +26,13 @@ hamburgerBtn.addEventListener("click", () => {
     // If nowOpen is false, display ☰.
 });
 
+function closeNavMenu() {
+    navigation.classList.remove("open");
+    hamburgerBtn.classList.remove("open");
+    hamburgerBtn.setAttribute("aria-expanded", "false");
+    hamburgerBtn.textContent = "☰"
+}
+
 // for the text-size slider
 const slider = document.getElementById("text-size-slider");
 const smallBtn = document.querySelector(".size-small"); // never try to target a class with getElementById. It literally can't do that
@@ -123,7 +130,8 @@ function renderTalk(pairs) {
         divBlock.appendChild(koParag);
         readerText.appendChild(divBlock);
     }
-    talkSection.hidden = false; // allows to open without scrolling
+    //talkSection.hidden = false; // allows to open without scrolling
+    openTalk();
 }
 
 importBtn.addEventListener("click", openFilePicker);
@@ -241,15 +249,21 @@ speakerButtons.forEach((btn) => {
 // loadSpeakerTalk(currentTalkKey);
 
 function openTalk() {
-    talkSection.hidden = false;  // line 124 also
-    talkSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    closeNavMenu();
+    talkSection.hidden = false;
+    requestAnimationFrame(() => {
+        talkSection.classList.add("is-open");
+    });
+    talkSection.scrollTop = 0;
 }
-
-// .scrollIntoView() is a built-in DOM method that scrolls the page or nearest scrollable container so a specific element becomes visible.
+// requestAnimationFrame(fn): "Run this synced to the display’s next update cycle"
+// .scrollIntoView(): Normal page flow (no fixed overlay). It is a built-in DOM method that scrolls the page or nearest scrollable container so a specific element becomes visible.
+// .scrollTop = 0; For fixed full-screen overlay (position: fixed; overflow-y: auto;) 
 // In my reader, it saves the user from hunting down the.talk section after clicking a speaker button—or jumping back up to the buttons after hitting X.
 
 function closeTalk() {
-    talkSection.hidden = true;
+    // talkSection.hidden = true;  // can remove this because have visibility: hidden in css
+    talkSection.classList.remove("is-open");
     speakerButtons.forEach((btn) => {
         btn.classList.remove("active"); // clears .active
         btn.setAttribute("aria-pressed", "false");
