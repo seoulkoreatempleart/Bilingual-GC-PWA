@@ -141,8 +141,19 @@ filePicker.addEventListener("change", () => {
 
     const reader = new FileReader();
     reader.onload = () => {
-        const pairs = parseTalkText(reader.result);
-        renderTalk(pairs); //preview immediately, no localStorage yet
+        // call saveTalk(...), to import a .txt file turn the file import into an immediate preview and a saved copy in localStorage.
+
+        const rawText = reader.result; // 1. FileReader had already finished reading the file by the time reader.onload runs, so reader.result holds the finished text 
+        const speakerKey = file.name.replace(/\.txt$/i, "").trim().toLowerCase();  //2. I pull the speaker key from the filename (oaks.txt → "oaks").
+
+        if (speakerKey) {
+            saveTalk(speakerKey, rawText); //3. saveTalk("oaks", rawText) writes it into localStorage under "gc_talks_2026_10".
+            currentTalkKey = speakerKey;
+            setActiveSpeakerButton(speakerKey);
+        }
+
+        const pairs = parseTalkText(rawText);
+        renderTalk(pairs); //preview immediately
         filePicker.value = ""; // to clear it immediately and for file-import safety, best here or after right after reader.readAsText(file);
         //  What "safety" means: Clearing filePicker.value lets the change event fire again if the user picks the exact same file a second time (for example, after editing a .txt talk and re-importing it).
     };
@@ -188,16 +199,40 @@ function setActiveSpeakerButton(speakerKey) {
 // js: btn.dataset.speaker // "oaks"
 // JS dataset drops data- and converts kebab-case to camelCase: data - speaker → dataset.speaker
 
-
 // fetches the pre-saved .txt files from my gc-en-ko/ folder when I click a speaker button (like Oaks or Eyring).*
+
+
+// for localStorage
+const STORAGE_KEY = "gc_talks_2026_10";
+
+function getSavedTalks() {
+    const raw = localStorage.getItem(STORAGE_KEY); // 1. Gets the string (or null)
+    return raw ? JSON.parse(raw) : {}; // 2. Parses it into an object (or returns {})
+}
+
+function saveTalk(speakerKey, rawText) {
+    const talks = getSavedTalks(); // 1. Read existing talks object (e.g. { oaks: "..." })
+    talks[speakerKey] = rawText;    // 2. Add or overwrite this one speaker's text 
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(talks));     // 3. Overwrite the drawer with ALL talks combined
+}
+
 async function loadSpeakerTalk(speakerKey) { //async before function tells JavaScript: "This function may pause to wait for something inside it." (and it always returns a Promise**)
-    const url = GC_OCT_2026[speakerKey];
+    currentTalkKey = speakerKey; //1. Track state & button highlight first
+    setActiveSpeakerButton(speakerKey); //setActiveSpeakerButton(currentTalkKey), would still work identically right there—using speakerKey is just a style preference that makes the data flow easier to follow.
+
+    const savedTalks = getSavedTalks();  //2. Check localStorage before fetch
+    if (savedTalks[speakerKey]) {
+        const pairs = parseTalkText(saveTalks[speakerKey]);
+        renderTalk(pairs);
+        return;
+    }
+
+    const url = GC_OCT_2026[speakerKey];  //Only use GC_OCT_2026 as the fallback
     if (!url) {
         readerText.innerHTML = `<p class="ko">"${speakerKey}"에 대한 말씀 파일이 설정되어 있지 않습니다.</p>`;
         return; // stops the function immediately when no url exists.
     }
-    currentTalkKey = speakerKey;
-    setActiveSpeakerButton(speakerKey); //setActiveSpeakerButton(currentTalkKey), would still work identically right there—using speakerKey is just a style preference that makes the data flow easier to follow.
+
     readerText.innerHTML = `<p class="ko">불러오는 중...</p>`; // `<p class="en">Loading...</p>
 
     try {
@@ -213,6 +248,10 @@ async function loadSpeakerTalk(speakerKey) { //async before function tells JavaS
         console.error(err);
     }
 }
+
+//1. Set currentTalkKey and setActiveSpeakerButton(speakerKey) first means the UI always knows which speaker I tapped, even if that speaker only exists in localStorage and isn't listed in GC_OCT_2026.
+//2. Read getSavedTalks() next lets offline/imported talks render immediately and return early—no network request and no "불러오는 중..." flash.
+//3. Look up url and run fetch(url) only when the speaker isn't in localStorage.
 
 // * the loading process as a whole (ie, get the talk file and read its contents) takes 2 steps:
 // ** a Promise is an object that represents a value that isn’t ready yet—essentially a receipt or placeholder for a result that will finish later (either succeeding with data or failing with an error).
@@ -279,20 +318,8 @@ closeTalkBtn?.addEventListener("click", closeTalk);
 // shorthand for if (closeTalkBtn) {
 // closeTalkBtn.addEventListener("click", closeTalk); }
 
-// for localStorage
-const STORAGE_KEY = "gc_talks_2026_10";
 
-function getSavedTalks() {
-    const raw = localStorage.getItem(STORAGE_KEY); // 1. Gets the string (or null)
-    return raw ? JSON.parse(raw) : {}; // 2. Parses it into an object (or returns {})
-}
-
-function saveTalk(speakerKey, rawText) {
-    const talks = getSavedTalks(); // 1. Read existing talks object (e.g. { oaks: "..." })
-    talks[speakerKey] = rawText;    // 2. Add or overwrite this one speaker's text 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(talks));     // 3. Overwrite the drawer with ALL talks combined
-}
-// NOTES:
+// NOTES FOR const STORAGE_KEY, getSavedTalks() and saveTalk(speakerKey, rawText):
 // "gc_talks_2026_10" is the storage key(the label or drawer name) I made up for localStorage.
 // localStorage is like a filing cabinet inside my browser.Every piece of data I save needs a unique label on the folder so JavaScript knows where to put it and where to find it later:
 // Label(STORAGE_KEY): "gc_talks_2026_10"(short for General Conference talks, October 2026)
