@@ -42,6 +42,13 @@
     <main>
 
         <h2>2026년 10월</h2>
+        <section class="talk" aria-label="Talk reader" hidden>
+            <!-- hidden attribute tells the browser not to render until I'm ready to show it
+             ie: keeps the reader box off the screen when user first opens the page -->
+            <button type="button" class="close-talk" aria-label="Close talk">X</button>
+            <div class="reader-text">
+            </div>
+        </section>
 
         <div class="first-presidency">
             <h3>제일회장단</h3>
@@ -85,11 +92,6 @@
                 <span class="word-top">Gary E. Stevenson</span>
                 <span class="word-bottom">게리 이 스티븐슨</span>
             </button>
-        </div>
-
-        <div class="talk">
-            <div class="reader-text">
-            </div>
         </div>
 
     </main>

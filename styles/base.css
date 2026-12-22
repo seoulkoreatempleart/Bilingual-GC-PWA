@@ -111,6 +111,7 @@ nav.open {
     padding: 5px;
     margin-bottom: 3px;
     justify-content: center;
+    z-index: 50;
 }
 
 nav a {
@@ -148,7 +149,7 @@ input[type="range"] {
 }
 
 .size-small {
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .size-large {
@@ -188,6 +189,8 @@ h3 {
     padding: 10px 2px 0;
 }
 
+/* Why CSS often omits button (and when it adds it) Omitting it ([data-speaker]): Keeps selectors short and reusable if you style speaker chips/cards across different tags. Adding it (button[data-speaker]): In CSS,
+tag names increase specificity (a type selector + attribute selector beats a bare attribute selector). If a base rule like button { ... } or a reset is fighting your styles, button[data-speaker] can win without !important. */
 [data-speaker] {
     display: flex;
     flex-direction: column;
@@ -211,14 +214,14 @@ h3 {
 }
 
 .word-top {
-    font-size: .95em;
+    font-size: 1em;
     padding: 5px 20px 0px;
     text-align: left;
 }
 
 .word-bottom {
     font-family: var(--serif-font);
-    font-size: 1.05em;
+    font-size: 1.10em;
     padding: 2px 22px 4px;
     text-align: left;
 }
@@ -231,6 +234,54 @@ h3 {
 
 .import-button:active {
     background-color: rgb(var(--church-light-grey));
+}
+
+.talk {
+    position: relative;
+    width: 100%;
+    background-color: rgb(var(--church-black));
+    color: rgb(var(--church-ivory));
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.close-talk {
+    position: absolute;
+    background-color: transparent;
+    border: none;
+    padding: 5px;
+    border-radius: 40%;
+    color: rgb(var(--church-ivory));
+    top: 6px;
+    left: 6px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+}
+
+.close-talk:hover,
+.close-talk:focus-visible {
+    background-color: rgb(var(--church-grey));
+}
+
+.reader-text {
+    text-align: left;
+    padding: 25px 10px 5px;
+    overflow-wrap: anywhere;
+}
+
+.en,
+.ko {
+    font-family: var(--plain-font);
+}
+
+.en {
+    padding: 7px 5px 0;
+}
+
+.ko {
+    padding: 2px 5px 7px;
 }
 
 footer {

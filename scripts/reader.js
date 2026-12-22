@@ -28,9 +28,11 @@ hamburgerBtn.addEventListener("click", () => {
 
 // for the text-size slider
 const slider = document.getElementById("text-size-slider");
-const smallBtn = document.querySelector(".size-small"); // never try to target a class with getElementById. It literally can't do tha
+const smallBtn = document.querySelector(".size-small"); // never try to target a class with getElementById. It literally can't do that
 const largeBtn = document.querySelector(".size-large");
 const readerText = document.querySelector(".reader-text");
+const talkSection = document.querySelector(".talk");
+const closeTalkBtn = document.querySelector(".close-talk");
 
 function updateFontSize() {
     const size = `${slider.value}px`;
@@ -55,8 +57,10 @@ const importBtn = document.querySelector(".import-button");
 const filePicker = document.getElementById("talk-file-picker");
 
 
-let currentTalkKey = "oaks";
+let currentTalkKey = "";
 
+// openFilePicker() (along with importBtn.addEventListener("click", openFilePicker)) opens the file dialog on computer 
+// when the 말씀 가져오기 button is clicked (allows a .txt file to be manually picked).
 function openFilePicker() {
     filePicker.click();
 }
@@ -100,3 +104,163 @@ function parseTalkText(rawText) {
     return pairs;
 }
 
+function renderTalk(pairs) {
+    readerText.innerHTML = "";
+    for (let i = 0; i < pairs.length; i++) {
+        const pair = pairs[i];
+        const divBlock = document.createElement("div");
+        divBlock.className = "pair-div-block";
+
+        const enParag = document.createElement("p");
+        enParag.className = "en";
+        enParag.textContent = pair.en;
+
+        const koParag = document.createElement("p");
+        koParag.className = "ko";
+        koParag.textContent = pair.ko;
+
+        divBlock.appendChild(enParag);
+        divBlock.appendChild(koParag);
+        readerText.appendChild(divBlock);
+    }
+    talkSection.hidden = false; // allows to open without scrolling
+}
+
+importBtn.addEventListener("click", openFilePicker);
+filePicker.addEventListener("change", () => {
+    const file = filePicker.files[0];    //takes the first file
+    if (!file) return; // inc ase the user cancels
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        const pairs = parseTalkText(reader.result);
+        renderTalk(pairs); //preview immediately, no localStorage yet
+        filePicker.value = ""; // to clear it immediately and for file-import safety, best here or after right after reader.readAsText(file);
+        //  What "safety" means: Clearing filePicker.value lets the change event fire again if the user picks the exact same file a second time (for example, after editing a .txt talk and re-importing it).
+    };
+    reader.onerror = () => {        // .onerror an event handler property that triggers automatically whenever a file read operation fails
+        filePicker.value = "";
+    };
+    reader.readAsText(file);
+});
+
+const GC_OCT_2026 = {
+    oaks: "gc-en-ko/oaks.txt",
+    eyring: "gc-en-ko/eyring.txt",
+    christofferson: "gc-en-ko/christofferson.txt"
+};
+
+//check whether the button’s data-speaker matches speakerKey (the speaker just clicked)
+const speakerButtons = document.querySelectorAll("button[data-speaker]");
+// speakerButtons holds all the speaker buttons found by "button[data-speaker]"
+// speakerButtons = [ <button data-speaker="oaks">, <button data-speaker="eyring">, ... ]
+function setActiveSpeakerButton(speakerKey) {
+    speakerButtons.forEach((btn) => {
+        // On each iteration, btn is one of those buttons, and btn.dataset.speaker is its speaker value.
+        //If that value equals speakerKey(the speaker from the button you clicked), isActive is true for that button(and false for the others).
+        // Iteration 1: btn is <button data-speaker="oaks">  -> btn.dataset.speaker is "oaks"
+        // Iteration 2: btn is <button data-speaker="eyring"> -> btn.dataset.speaker is "eyring"
+        const isActive = btn.dataset.speaker === speakerKey; // isActive is a boolean: true or false 
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive)); // requires a string as its second argument, so String(isActive) turns true into "true" for example
+    });
+}
+
+// "button[data-speaker]"	A selector string (CSS syntax) passed to document.querySelectorAll(...).
+// By itself, button[data-speaker] is just text. Passed to querySelectorAll, it returns a NodeList of matching <button> elements, which you store in speakerButtons.
+// btn.dataset.speaker	A property access on one button (btn) during a loop iteration.	That specific button’s attribute value as a string, e.g., "oaks" or "eyring".
+
+// why include 'button' on  button[data-speaker]?
+// In JS, querySelectorAll("button[data-speaker]") is mostly defensive: if you ever put data-speaker on a wrapper or label element later, adding button prevents your click/active-state loop from treating it like a clickable talk button.
+// querySelector() returns only the first element that matches a specified CSS selector, whereas querySelectorAll() returns a static NodeList containing all matching elements
+
+// speakerKey represents the speaker’s ID/key string (like "oaks", "eyring", or "christofferson"), so it matches the keys in GC_OCT_2026 object and the values of data-speaker in HTML
+// dataset is a built-in DOM property that gives you JavaScript access to an element's data-* attributes.
+// HTML: <button data-speaker="oaks" type="button">...</button>
+// js: btn.dataset.speaker // "oaks"
+// JS dataset drops data- and converts kebab-case to camelCase: data - speaker → dataset.speaker
+
+
+// fetches the pre-saved .txt files from my gc-en-ko/ folder when I click a speaker button (like Oaks or Eyring).*
+async function loadSpeakerTalk(speakerKey) { //async before function tells JavaScript: "This function may pause to wait for something inside it." (and it always returns a Promise**)
+    const url = GC_OCT_2026[speakerKey];
+    if (!url) {
+        readerText.innerHTML = `<p class="ko">"${speakerKey}"에 대한 말씀 파일이 설정되어 있지 않습니다.</p>`;
+        return; // stops the function immediately when no url exists.
+    }
+    currentTalkKey = speakerKey;
+    setActiveSpeakerButton(speakerKey); //setActiveSpeakerButton(currentTalkKey), would still work identically right there—using speakerKey is just a style preference that makes the data flow easier to follow.
+    readerText.innerHTML = `<p class="ko">불러오는 중...</p>`; // `<p class="en">Loading...</p>
+
+    try {
+        const response = await fetch(url);     // ***
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        const rawText = await response.text(); // ****
+        const pairs = parseTalkText(rawText);
+        renderTalk(pairs);
+    } catch (err) {
+        readerText.innerHTML = `<p class="ko">말씀을 불러올 수 없습니다 (${url}).</p>`; //`<p class="en">Could not load talk (${url}).</p>`;
+        console.error(err);
+    }
+}
+
+// * the loading process as a whole (ie, get the talk file and read its contents) takes 2 steps:
+// ** a Promise is an object that represents a value that isn’t ready yet—essentially a receipt or placeholder for a result that will finish later (either succeeding with data or failing with an error).
+// A Promise is a signpost or placeholder saying, "This result isn't here yet, keep an eye out—it will arrive soon (or fail trying)."
+// The 3 states a promise can be in: pending, fulfilled, rejected
+
+// url comes from const url = GC_OCT_2026[speakerKey];
+// const response = await fetch(url);      // Step 1: request the file & get response headers/status (eg 200 OK or 404 Not Found)
+// fetch(url) sends the request and resolves as soon as the server responds with headers (like 200 OK or 404 Not Found), before the full text has necessarily finished streaming in.
+// const rawText = await response.text();  // Step 2: read the response body as a string
+// response.text() finishes downloading and decoding the body into plain text—which is why it also returns a Promise that needs await.
+
+// *** await fetch(url)
+// await says: "Pause right on this line until fetch finishes its work, it waits by the Promise object until the Response object arrives, then it stores the Response object in const response."
+// fetch(url) request a file from a server (or from my gc-en-ko/ folder via Live Server), returns a Promise object, ie Expect a Response object (headers, status, and an unread body stream) soon." It builds a Response object, and when the headers etc arrive, Promise object fulfills or is completed with the Response object as its (Promise's) value
+
+
+//****  await response.text()
+// await waits by the second Promise object while fulfillment is pending until the file finishes downloading and decoding.
+// response.text() builds and returns a second Promise object: pending state: "Expect the actual rawText string soon" (the decoded string from the .txt file). (ie no value yet, it's in the pending state)
+//Promise object fulfillment value: the actual rawText string
+
+// Now rawText can be passed into parseTalkText(rawText).
+
+speakerButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const speakerKey = btn.dataset.speaker;
+        if (speakerKey) {
+            loadSpeakerTalk(speakerKey);
+        }
+    });
+});
+
+// loadSpeakerTalk(currentTalkKey);
+
+function openTalk() {
+    talkSection.hidden = false;  // line 124 also
+    talkSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// .scrollIntoView() is a built-in DOM method that scrolls the page or nearest scrollable container so a specific element becomes visible.
+// In my reader, it saves the user from hunting down the.talk section after clicking a speaker button—or jumping back up to the buttons after hitting X.
+
+function closeTalk() {
+    talkSection.hidden = true;
+    speakerButtons.forEach((btn) => {
+        btn.classList.remove("active"); // clears .active
+        btn.setAttribute("aria-pressed", "false");
+    });
+    document.querySelector(".first-presidency")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// The ? is the optional chaining operator. It safely checks whether document.querySelector(".first-presidency") exists before trying to call .scrollIntoView(...) on it.
+// Without ? (.scrollIntoView(...)): If .first-presidency is ever renamed, removed, or not on that HTML page, JavaScript throws a TypeError: Cannot read properties of null (reading 'scrollIntoView'), which can stop the rest of your click handler from running.
+
+closeTalkBtn?.addEventListener("click", closeTalk);
+//optional chaining operator (?.)—it protects you in case closeTalkBtn is null (not found in the DOM).
+// shorthand for if (closeTalkBtn) {
+// closeTalkBtn.addEventListener("click", closeTalk); }
