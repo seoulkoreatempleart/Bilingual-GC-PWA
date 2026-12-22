@@ -278,3 +278,45 @@ closeTalkBtn?.addEventListener("click", closeTalk);
 //optional chaining operator (?.)—it protects you in case closeTalkBtn is null (not found in the DOM).
 // shorthand for if (closeTalkBtn) {
 // closeTalkBtn.addEventListener("click", closeTalk); }
+
+// for localStorage
+const STORAGE_KEY = "gc_talks_2026_10";
+
+function getSavedTalks() {
+    const raw = localStorage.getItem(STORAGE_KEY); // 1. Gets the string (or null)
+    return raw ? JSON.parse(raw) : {}; // 2. Parses it into an object (or returns {})
+}
+
+function saveTalk(speakerKey, rawText) {
+    const talks = getSavedTalks(); // 1. Read existing talks object (e.g. { oaks: "..." })
+    talks[speakerKey] = rawText;    // 2. Add or overwrite this one speaker's text 
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(talks));     // 3. Overwrite the drawer with ALL talks combined
+}
+// NOTES:
+// "gc_talks_2026_10" is the storage key(the label or drawer name) I made up for localStorage.
+// localStorage is like a filing cabinet inside my browser.Every piece of data I save needs a unique label on the folder so JavaScript knows where to put it and where to find it later:
+// Label(STORAGE_KEY): "gc_talks_2026_10"(short for General Conference talks, October 2026)
+// Inside the folder: The actual JSON text of my imported talks(like { "oaks": "...", "eyring": "..." }).
+// Because localStorage.setItem(key, value) and localStorage.getItem(key) both need that exact same label, storing "gc_talks_2026_10" once in a const STORAGE_KEY variable prevents typos.
+
+//1. localStorage.getItem(STORAGE_KEY) hands back that one long JSON string (like '{"oaks":"...","eyring":"..."}'), or null if nothing is saved yet.
+//2. JSON.parse(raw) turns it into a JavaScript object ({ oaks: "...", eyring: "..." }).
+//3. getSavedTalks() returns that object (not the raw string)—which is why saveTalk can immediately do talks[speakerKey] = rawText.
+
+//Because localStorage saves the talks as one long string , it's not possible to edit just one talk, so that's why the saveTalk function has those three steps, read, add/overwrite one talk, then overwrite everything, gc_talks_2026_10
+//If I import oaks.txt and then eyring.txt, localStorage ends up holding one string representing { oaks: "...", eyring: "..." } under "gc_talks_2026_10".
+
+// How talks get into "gc_talks_2026_10": Through saveTalk(speakerKey, rawText) when I import a .txt file in filePicker's onload handler.
+// return raw ? JSON.parse(raw) : {};  returns a JavaScript object or {} if nothing is saved. JSON.parse(raw) turns the saved JSON string back into an object like { oaks: "...", eyring: "..." }. The ? is like the if and the : is like the else. ie: return JSON.parse(raw) if raw exists, else return {}
+// this is shorthand for:
+// if (raw) {
+//     return JSON.parse(raw);
+// } else {
+//     return {};
+// }
+
+
+// talks[speakerKey] = rawText: in JavaScript objects, speakerKey acts as a property key (like "oaks"), not a numeric array index.
+
+// What localStorage.setItem(...) saves: It saves the entire updated talks object (turned back into a JSON string with JSON.stringify(talks)) under STORAGE_KEY.
+
