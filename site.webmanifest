@@ -1,0 +1,25 @@
+{
+    "name": "한영 연차 애회 리더",
+    "short_name": "연차 대회",
+    "start_url": "./",
+    "display": "standalone",
+    "background_color": "#121212",
+    "theme_color": "#121212",
+    "icons": [
+        {
+            "src": "images/blue-icon-100",
+            "sizes": "100x100",
+            "type": "image/png"
+        },
+        {
+            "src": "images/blue-icon-192",
+            "sizes": "19sx192",
+            "type": "image/png"
+        },
+        {
+            "src": "images/blue-icon-512",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

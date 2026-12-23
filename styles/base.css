@@ -56,6 +56,7 @@ main {
     justify-self: flex-start;
     padding: 5px;
     border-radius: 20%;
+    object-fit: cover;
 }
 
 h1 {
@@ -278,11 +279,11 @@ tag names increase specificity (a type selector + attribute selector beats a bar
     top: 8px;
     left: 6px;
     display: block;
-    background-color: rgb(var(--church-blue), .5);
+    background-color: rgb(var(--church-black));
     border: none;
     padding: 3px;
     border-radius: 40%;
-    color: rgb(var(--church-ivory));
+    color: rgb(var(--church-blue));
     font-weight: 700;
     cursor: pointer;
     width: 20px;
@@ -300,7 +301,7 @@ tag names increase specificity (a type selector + attribute selector beats a bar
 
 .reader-text {
     text-align: left;
-    padding: 8px 10px;
+    padding: 8px 17px;
     overflow-wrap: anywhere;
 }
 
@@ -334,8 +335,8 @@ body.hide-ko .ko {
 #toggle-ko {
     /* styles the button */
     border: none;
-    background-color: rgb(var(--church-blue), .7);
-    color: rgb(var(--church-ivory));
+    background-color: rgb(var(--church-black));
+    color: rgb(var(--church-blue));
     font-weight: 700;
     cursor: pointer;
     text-align: center;

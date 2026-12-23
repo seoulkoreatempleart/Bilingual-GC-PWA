@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="An English-Korean reader for General Conference talks">
     <meta name="author" content="SI Yoon">
+    <meta name="theme-color" content="#121212">
     <title>Home | General Conference Reader</title>
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/large.css">
@@ -16,13 +17,16 @@
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Noto+Serif+KR:wght@200..900&display=swap"
         rel="stylesheet">
     <script src="scripts/reader.js" defer></script>
-
+    <link rel="icon" type="image/jpg" href="images/blue-icon-100.png" />
+    <link rel="apple-touch-icon" href="images/blue-icon-100.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <!-- href="site.webmanifest" is also a relative path, and browsers treat it the same as ./site.webmanifest for files in the same folder as index.html -->
 </head>
 
 <body>
     <header>
         <div class="header-row">
-            <img class="logo" src="images/blue-logo.jpg" alt="logo">
+            <img class="logo" src="images/blue-icon-100.png" alt="blue logo of Seoul Korea Temple Art">
             <h1>한영 연차 대회 리더</h1>
             <button aria-label="menu button" id="hamburger">☰</button>
         </div>
