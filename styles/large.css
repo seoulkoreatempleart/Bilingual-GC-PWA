@@ -10,7 +10,7 @@
     .logo {
         width: 50px;
         height: auto;
-        
+
     }
 
     #hamburger:hover,
@@ -23,8 +23,8 @@
         border-radius: 50px;
     }
 
-    [data-speaker]:hover {
-        transform: translateY(-6px);
+    .talk {
+        inset: 3.4rem 0.5rem 0;
     }
 
     .import-button:hover {

@@ -196,7 +196,6 @@ tag names increase specificity (a type selector + attribute selector beats a bar
     flex-direction: column;
     width: 325px;
     height: auto;
-    /* text-align: center; */
     justify-content: center;
     align-items: flex-start;
     border-radius: 10px;
@@ -205,12 +204,12 @@ tag names increase specificity (a type selector + attribute selector beats a bar
     box-shadow: none;
     appearance: none;
     border: none;
-    transition: transform .3s ease;
+    transition: transform .12s ease;
     /* outline: 2px solid lime; */
 }
 
 [data-speaker]:active {
-    transform: translateY(-6px);
+    transform: translateY(2px) scale(0.99);
 }
 
 .word-top {
@@ -293,7 +292,9 @@ tag names increase specificity (a type selector + attribute selector beats a bar
 }
 
 .close-talk:hover,
-.close-talk:focus-visible {
+.close-talk:focus-visible,
+#toggle-ko:hover,
+#toggle-ko:focus-visible {
     background-color: rgb(var(--church-grey));
 }
 
@@ -322,6 +323,7 @@ tag names increase specificity (a type selector + attribute selector beats a bar
     top: 0;
     /* NEED THIS! top: 0 is what activates position: sticky*/
     gap: 0.5rem;
+    /* transition: opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s; */
 }
 
 body.hide-ko .ko {
@@ -331,6 +333,7 @@ body.hide-ko .ko {
 
 #toggle-ko {
     /* styles the button */
+    border: none;
     background-color: rgb(var(--church-blue), .7);
     color: rgb(var(--church-ivory));
     font-weight: 700;
@@ -341,6 +344,11 @@ body.hide-ko .ko {
     padding: .4rem .75rem;
     margin: 7px;
     cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25 ease;
+}
+
+#toggle-ko:active {
+    transform: translateY(2px) scale(0.98);
 }
 
 #toggle-ko[aria-pressed="true"] {
