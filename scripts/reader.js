@@ -40,7 +40,7 @@ const toggleKoBtn = document.getElementById("toggle-ko");
 function applyKoState(isHidden) {
     document.body.classList.toggle("hide-ko", isHidden);
     if (toggleKoBtn) {
-        toggleKoBtn.textContent = isHidden ? "Show Korean" : "Hide Korean";
+        toggleKoBtn.textContent = isHidden ? "한글 보기" : "한글 숨기기";
         toggleKoBtn.setAttribute("aria-pressed", String(isHidden));
     }
 }
