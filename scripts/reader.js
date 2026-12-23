@@ -33,6 +33,51 @@ function closeNavMenu() {
     hamburgerBtn.textContent = "☰"
 }
 
+// for the hide-ko toggle
+const HIDE_KO_STORAGE_KEY = "hide_ko_gc_oct_2026";
+const toggleKoBtn = document.getElementById("toggle-ko");
+
+function applyKoState(isHidden) {
+    document.body.classList.toggle("hide-ko", isHidden);
+    if (toggleKoBtn) {
+        toggleKoBtn.textContent = isHidden ? "Show Korean" : "Hide Korean";
+        toggleKoBtn.setAttribute("aria-pressed", String(isHidden));
+    }
+}
+
+// handles startup read* and click listener
+if (toggleKoBtn) { // 1. if (toggleKoBtn) means "if this button exists on the page (is not null)". It's a safety guard so the next lines don't crash with a null error.
+    const savedHideKo = localStorage.getItem(HIDE_KO_STORAGE_KEY) === "true"; //2. reads the last saved preference ("true", "false", or null).
+    applyKoState(savedHideKo); //3. sets the initial hide-ko class, button text, and aria-pressed so the reader matches what you left on last visit.
+
+    toggleKoBtn.addEventListener("click", () => { //1. User clicks #toggle-ko
+        const isNowHidden = !document.body.classList.contains("hide-ko"); //2. computes the new boolean (isNowHidden)
+        localStorage.setItem(HIDE_KO_STORAGE_KEY, String(isNowHidden)); //3. localStorage.setItem(...) writes the new state
+        applyKoState(isNowHidden); //4.applyKoState(...) updates the UI right away.
+    })
+}
+
+//NOTES FOR applyKoState(isHidden)
+// applyKoState, isHidden controls all three things at once:
+// Toggles the hide - ko class on document.body
+// Sets the button text("Show Korean" if true, "Hide Korean" if false)
+// Sets aria - pressed to "true" or "false"
+
+//NOTES FOR if (toggleKoBtn)
+// * startup read means running localStorage.getItem(HIDE_KO_STORAGE_KEY) once when the page loads, before the user has clicked anything
+// if no startup read, localStorage.setItem would still save user's clicks, but refreshing the page would reset the button and .ko text back to their default "shown" state instead of remembering user's choice.
+//1a. CHECK THE BUTTON
+//1b. toggleKoBtn is a DOM element (from document.getElementById("toggle-ko"))
+//2a. READ & CONVERT: grabs saved string("true", "false", or null) and turns it into a true/fals boolean
+//2b. localStorage.getItem(HIDE_KO_STORAGE_KEY) reads whatever string is saved under that key ("true", "false", or null). Checking === "true" turns that into a boolean
+//2c. NOTE: Use === (and !==) by default for almost all comparisons
+//3a. FEED INTO F'N applyKoState(isHidden): passes boolean into the isHidden parameter
+//3b. applyKoState(savedHideKo); applies the result of the check: hides .ko if true, or shows .ko if false
+
+//NOTES FOR toggleKoBtn click listener
+//3. saves String(isNowHidden) to localStorage under HIDE_KO_STORAGE_KEY
+//4. calls applyKoState(isNowHidden) so the page updates immediately (hiding when true, showing again when false)
+
 // for the text-size slider
 const slider = document.getElementById("text-size-slider");
 const smallBtn = document.querySelector(".size-small"); // never try to target a class with getElementById. It literally can't do that

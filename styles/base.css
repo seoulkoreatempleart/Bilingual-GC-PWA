@@ -276,7 +276,7 @@ tag names increase specificity (a type selector + attribute selector beats a bar
 
 .close-talk {
     position: sticky;
-    top: 5px;
+    top: 8px;
     left: 6px;
     display: block;
     background-color: rgb(var(--church-blue), .5);
@@ -299,7 +299,7 @@ tag names increase specificity (a type selector + attribute selector beats a bar
 
 .reader-text {
     text-align: left;
-    padding: 5px 10px;
+    padding: 8px 10px;
     overflow-wrap: anywhere;
 }
 
@@ -315,6 +315,39 @@ tag names increase specificity (a type selector + attribute selector beats a bar
 .ko {
     padding: 2px 5px 7px;
 }
+
+#reader-buttons {
+    position: sticky;
+    display: flex;
+    top: 0;
+    /* NEED THIS! top: 0 is what activates position: sticky*/
+    gap: 0.5rem;
+}
+
+body.hide-ko .ko {
+    /* hides the Korean text inside the reader  */
+    display: none;
+}
+
+#toggle-ko {
+    /* styles the button */
+    background-color: rgb(var(--church-blue), .7);
+    color: rgb(var(--church-ivory));
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 8px;
+    /* padding: 5px; */
+    padding: .4rem .75rem;
+    margin: 7px;
+    cursor: pointer;
+}
+
+#toggle-ko[aria-pressed="true"] {
+    /* Optional: visual cue when active (matches aria-pressed="true") */
+    opacity: .8;
+}
+
 
 footer {
     padding: 5px;

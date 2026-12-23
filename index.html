@@ -45,7 +45,10 @@
         <section id="reader-overlay" class="talk" aria-label="Talk reader">
             <!-- previously, had hidden attribute, which tells the browser not to render until I'm ready to show it
              ie: keeps the reader box off the screen when user first opens the page -->
-            <button type="button" class="close-talk" aria-label="Close talk">X</button>
+            <div id="reader-buttons">
+                <button type="button" class="close-talk" aria-label="Close talk">X</button>
+                <button id="toggle-ko" type="button" aria-pressed="false">Hide Korean</button>
+            </div>
             <div class="reader-text">
             </div>
         </section>
