@@ -392,3 +392,10 @@ closeTalkBtn?.addEventListener("click", closeTalk);
 
 // What localStorage.setItem(...) saves: It saves the entire updated talks object (turned back into a JSON string with JSON.stringify(talks)) under STORAGE_KEY.
 
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+}
+
+// navigator is a built-in object that represents the browser.
+// The if asks, "Does this browser support service workers?" If not, the lines are skipped and your site works as usual.
+//    register("./sw.js") says, "Here's my worker file. Install it." That sets off your install listener.
